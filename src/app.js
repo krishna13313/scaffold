@@ -3,15 +3,9 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 
 import healthRouter from "./routes/healthcheck.routes.js";
+import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
-
-// body parsing
-app.use(express.json({ limit: "16kb" }));
-app.use(express.urlencoded({ extended: true }));
-
-// cookie parsing
-app.use(cookieParser());
 
 // CORS - allow env override
 app.use(
@@ -22,6 +16,15 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
+// body parsing
+// cookie parsing
+app.use(cookieParser());
+app.use(express.json({ limit: "16kb" }));
+app.use(express.urlencoded({ extended: true }));
+
+// auth routes
+app.use("/api/v1/auth", authRoutes);
 
 // routes
 app.use("/api/v1/healthcheck", healthRouter);
